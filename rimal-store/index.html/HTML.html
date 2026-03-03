@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RIMAL Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand">RIMAL</div>
+      <div class="tagline">Store • Quality • Style</div>
+    </div>
+
+    <div class="actions">
+      <button class="icon-btn" id="openCartBtn" aria-label="Open cart">
+        🛒 <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">RIMAL</h1>
+      <p class="hero-sub">Marhba bik f store dyalna — khtar products w dir order b WhatsApp.</p>
+
+      <div class="hero-cta">
+        <a class="btn primary" href="#products">Chouf Products</a>
+        <button class="btn" id="copyLinkBtn">Copy Site Link</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="container">
+    <section class="toolbar">
+      <h2 id="products">Products</h2>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="Qelleb 3la product..." />
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price_asc">Price: Low → High</option>
+          <option value="price_desc">Price: High → Low</option>
+          <option value="name_asc">Name: A → Z</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="grid" class="grid"></section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> RIMAL. All rights reserved.</div>
+      <div class="small">Static store (fast) + WhatsApp checkout.</div>
+    </footer>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div class="drawer-title">Cart</div>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="drawer-body"></div>
+
+    <div class="drawer-foot">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">0 DH</strong>
+      </div>
+
+      <label class="label">
+        WhatsApp Number (b format international):
+        <input id="waNumber" class="input" value="212600000000" />
+      </label>
+
+      <label class="label">
+        Address / Note:
+        <textarea id="note" class="textarea" placeholder="Address / ville / note..."></textarea>
+      </label>
+
+      <button class="btn primary full" id="checkoutBtn">Order via WhatsApp</button>
+      <button class="btn full danger" id="clearCartBtn">Clear cart</button>
+
+      <div class="hint">Tip: bddl WhatsApp number l ra9m dyalk ✅</div>
+    </div>
+  </aside>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
